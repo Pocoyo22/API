@@ -1,0 +1,99 @@
+
+@JobsApi_HostAddress = http://localhost:5000
+
+### Obtener todos los empleos
+GET {{JobsApi_HostAddress}}/api/jobs
+
+### Obtener empleo por ID
+GET {{JobsApi_HostAddress}}/api/jobs/1
+
+### Probar empleo inexistente
+GET {{JobsApi_HostAddress}}/api/jobs/999
+
+### Crear un empleo
+POST {{JobsApi_HostAddress}}/api/jobs
+Content-Type: application/json
+
+{
+  "title": "Backend Developer",
+  "type": "Full-Time",
+  "description": "Developer with C# experience.",
+  "location": "Bogotá, Colombia",
+  "salary": "$80K - $90K",
+  "company": {
+    "id": 4,
+    "name": "Tech Solutions",
+    "description": "Software company.",
+    "contactEmail": "contact@techsolutions.com",
+    "contactPhone": "555-555-5555"
+  }
+}
+
+### Actualizar empleo con ID 1
+PUT {{JobsApi_HostAddress}}/api/jobs/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "Senior .NET Developer",
+  "type": "Full-Time",
+  "description": "Developer with ASP.NET Core experience.",
+  "location": "Bogotá, Colombia",
+  "salary": "$90K - $100K",
+  "company": {
+    "id": 1,
+    "name": "NewTek Solutions",
+    "description": "Technology company.",
+    "contactEmail": "contact@teksolutions.com",
+    "contactPhone": "555-555-5555"
+  }
+}
+
+### Eliminar empleo con ID 4
+DELETE {{JobsApi_HostAddress}}/api/jobs/4
+
+
+### Probar validación: título vacío
+POST {{JobsApi_HostAddress}}/api/jobs
+Content-Type: application/json
+
+{
+  "title": "",
+  "type": "Full-Time",
+  "location": "Bogotá",
+  "salary": "$80K",
+  "company": {
+    "id": 4,
+    "name": "Tech Solutions",
+    "contactEmail": "contact@tech.com"
+  }
+}
+
+
+### Probar validación: correo inválido
+POST {{JobsApi_HostAddress}}/api/jobs
+Content-Type: application/json
+
+{
+  "title": "Backend Developer",
+  "type": "Full-Time",
+  "location": "Bogotá",
+  "salary": "$80K",
+  "company": {
+    "id": 4,
+    "name": "Tech Solutions",
+    "contactEmail": "correo-invalido"
+  }
+}
+
+### Primera página: 2 empleos
+GET {{JobsApi_HostAddress}}/api/jobs?page=1&limit=2
+
+### Segunda página: 2 empleos
+GET {{JobsApi_HostAddress}}/api/jobs?page=2&limit=2
+
+### Página inválida
+GET {{JobsApi_HostAddress}}/api/jobs?page=0
+
+### Límite inválido
+GET {{JobsApi_HostAddress}}/api/jobs?page=1&limit=100

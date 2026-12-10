@@ -1,0 +1,14 @@
+
+# Archivos generados por .NET
+**/bin/
+**/obj/
+
+# Configuración de Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Archivos de configuración con contraseñas
+**/appsettings.json
+**/appsettings.Development.json
