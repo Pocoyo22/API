@@ -1,0 +1,12 @@
+[33mf1d158b[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m completo
+ .gitignore                         |  14 [32m+++[m
+ API/Controllers/JobsController.cs  |  56 [32m++++++++++++[m
+ API/Data/Database.cs               |  44 [32m++++++++++[m
+ API/JobsApi.csproj                 |  14 [32m+++[m
+ API/JobsApi.http                   |  99 [32m+++++++++++++++++++++[m
+ API/Models/Company.cs              |  16 [32m++++[m
+ API/Models/Job.cs                  |  18 [32m++++[m
+ API/Program.cs                     |  25 [32m++++++[m
+ API/Properties/launchSettings.json |  15 [32m++++[m
+ API/Repositories/JobRepository.cs  | 176 [32m+++++++++++++++++++++++++++++++++++++[m
+ 10 files changed, 477 insertions(+)
